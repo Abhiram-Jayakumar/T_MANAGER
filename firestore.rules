@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// T-Manager Firestore security rules.
+// Each user can only read/write documents under their own users/{uid} subtree.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: the request is from the owner of this uid.
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Tasks
+      match /tasks/{taskId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      // Custom categories
+      match /categories/{categoryId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      // Room for future per-user collections (finance, liabilities, sessions…)
+      match /{collection}/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Everything else is denied by default.
+  }
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="focus_accessibility_description">Lets T-Manager block distracting apps during a Deep Work focus session. When enabled, opening a blocked app returns you to your focus session.</string>
+</resources>
